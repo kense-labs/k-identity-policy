@@ -1,0 +1,8 @@
+{
+  "scope": "声明式授权策略引擎（Cedar/IAM 语义）：支持 forbid 覆盖 permit、通配符匹配与默认拒绝。",
+  "domain": "permit/forbid 规则组合、通配匹配、冲突覆盖及非法策略语句校验。",
+  "mutant": [
+    "forbids > 0",
+    "forbids > 1"
+  ]
+}
