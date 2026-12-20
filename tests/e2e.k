@@ -18,5 +18,18 @@ fn main() {
     // 03: wildcard principal read
     let r2 = identity_policy::decide(pol, "guest", "read", "repo:pub");
     assert(r2.ok && r2.allowed);
+    // diagnostic coverage
+    assert(identity_policy::policy_diagnostic(0) == "ok");
+    assert(identity_policy::policy_diagnostic(1) == "invalid_request_tuple");
+    assert(identity_policy::policy_diagnostic(2) == "malformed_policy_statement");
+    assert(identity_policy::policy_diagnostic(3) == "denied_by_forbid_policy");
+    assert(identity_policy::policy_diagnostic(4) == "denied_by_default_no_permit");
+    assert(identity_policy::policy_diagnostic(99) == "unknown_policy_error");
+    assert(identity_policy::policy_diagnostic(-1) == "unknown_policy_error");
+    // edge coverage
+    let e_req = identity_policy::decide(pol, "", "read", "repo:a");
+    assert(!e_req.ok && e_req.rc == 1);
+    let e_eff = identity_policy::decide("allow|alice|read|repo:a", "alice", "read", "repo:a");
+    assert(!e_eff.ok && e_eff.rc == 2);
     print("E2E OK");
 }
