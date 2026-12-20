@@ -1,6 +1,6 @@
 # k-identity-policy
 
-K0497 · 声明式授权引擎 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0497 · 声明式授权引擎 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 声明式授权策略引擎（Cedar/IAM 语义）：支持 forbid 覆盖 permit、通配符匹配与默认拒绝。
 
@@ -11,7 +11,7 @@ K0497 · 声明式授权引擎 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_policy;`：
 
 ```sh
-k add kense-labs/k-identity-policy --version "^0.1.0"
+k add kense-labs/k-identity-policy --version "^0.1.1"
 k lock
 k audit
 ```
