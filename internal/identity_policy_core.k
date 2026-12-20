@@ -1,4 +1,4 @@
-namespace core;
+namespace identity_policy_core;
 import std;
 
 fn pat_match(pat: const u8[:], val: const u8[:]) -> bool {

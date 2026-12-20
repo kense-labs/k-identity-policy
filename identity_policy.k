@@ -1,6 +1,6 @@
 namespace identity_policy;
 import std;
-import .internal.core;
+import .internal.identity_policy_core;
 
 struct PolicyDecision {
     ok:              bool = false,
@@ -57,7 +57,7 @@ fn decide(
                 let sp = line[b1 + 1..b2];
                 let sa = line[b2 + 1..b3];
                 let sr = line[b3 + 1..];
-                if core::pat_match(sp, principal) && core::pat_match(sa, action) && core::pat_match(sr, resource) {
+                if identity_policy_core::pat_match(sp, principal) && identity_policy_core::pat_match(sa, action) && identity_policy_core::pat_match(sr, resource) {
                     if is_p { permits += 1; } else { forbids += 1; }
                 }
             }
