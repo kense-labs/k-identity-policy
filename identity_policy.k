@@ -10,7 +10,7 @@ struct PolicyDecision {
     matched_forbids: i64  = 0,
 }
 
-fn policy_diagnostic(rc: i64) -> const u8[:] {
+inline fn policy_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_request_tuple"; }
     if rc == 2 { return "malformed_policy_statement"; }
